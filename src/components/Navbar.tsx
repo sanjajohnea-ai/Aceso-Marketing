@@ -21,6 +21,7 @@ interface NavbarProps {
   onRequestAudit: () => void;
   onNavigate: (sectionId: string) => void;
   ctaLabel?: string;
+  ctaVariant?: 'navy' | 'orange';
 }
 
 export const servicesNavItems = [
@@ -89,6 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onRequestAudit,
   onNavigate,
   ctaLabel = 'Get Free Growth Audit',
+  ctaVariant = 'navy',
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
@@ -282,10 +284,14 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-request-audit-btn"
               onClick={onRequestAudit}
-              className="bg-gradient-to-r from-[#0B132B] to-[#16223D] hover:from-[#121E3E] hover:to-[#223354] text-white border border-[#DE8E53]/40 text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md hover:shadow-amber-500/10 active:scale-[0.98] cursor-pointer flex items-center gap-2"
+              className={
+                ctaVariant === 'orange'
+                  ? 'bg-[#F7931E] hover:bg-[#E07F0F] text-[#071028] text-sm font-bold px-5 py-2.5 rounded-full transition-all shadow-sm hover:shadow-md hover:shadow-amber-500/20 active:scale-[0.98] cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0'
+                  : 'bg-gradient-to-r from-[#0B132B] to-[#16223D] hover:from-[#121E3E] hover:to-[#223354] text-white border border-[#DE8E53]/40 text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-sm hover:shadow-md hover:shadow-amber-500/10 active:scale-[0.98] cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0'
+              }
             >
               <span>{ctaLabel}</span>
-              <ArrowRight className="w-4 h-4 text-[#DE8E53]" />
+              <ArrowRight className={`w-4 h-4 ${ctaVariant === 'orange' ? 'text-[#071028]' : 'text-[#DE8E53]'}`} />
             </button>
           </div>
 

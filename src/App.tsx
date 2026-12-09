@@ -524,18 +524,6 @@ export default function App() {
         targetCsId = sectionId.replace('portfolio/', '').split('/')[0] || null;
       }
 
-      if (currentView === 'home' && !targetCsId) {
-        const el = document.getElementById('our-work') || document.getElementById('portfolio');
-        if (el) {
-          const navOffset = 80;
-          const elementPosition = el.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-          window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-          setActiveSection('portfolio');
-          updateUrlHash('/our-work');
-          return;
-        }
-      }
       setSelectedCaseStudyId(targetCsId);
       setCurrentView('portfolio');
       setActiveSection('portfolio');
@@ -827,7 +815,11 @@ export default function App() {
       )}
 
       {/* Persistent Mobile Bottom Bar for WhatsApp and Quick Audit */}
-      <MobileBottomBar onRequestAudit={handleRequestAudit} />
+      <MobileBottomBar
+        activeSection={activeSection}
+        onNavigate={scrollToSection}
+        onRequestAudit={handleRequestAudit}
+      />
     </>
   );
 }
