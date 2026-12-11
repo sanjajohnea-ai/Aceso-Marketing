@@ -1,17 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import {
   X,
-  Play,
   Layers,
   ExternalLink,
   Heart,
   MessageCircle,
   Share2,
   Bookmark,
-  ArrowRight,
   Building2,
   Car,
-  CheckCircle2,
   Grid2x2
 } from 'lucide-react';
 import { Navbar } from './Navbar';
@@ -27,13 +24,8 @@ import ajendaSlide2 from '../assets/images/ajenda_id_slide2_1791626062293.jpg';
 import ajendaSlide3 from '../assets/images/ajenda_id_slide3_1791626088220.jpg';
 import ajendaSlide4 from '../assets/images/ajenda_id_slide4_1791626111964.jpg';
 
-// Hospitality & Hotels portfolio assets
+// Hospitality hero asset
 import hospHeroCandlelight from '../assets/images/hosp_hero_candlelight.jpg';
-import workGreenhouseFood from '../assets/images/work_greenhouse_food_1791618233658.jpg';
-import hospEventFloral from '../assets/images/hosp_event_floral.jpg';
-import hospStaffTeam2 from '../assets/images/hosp_staff_team2.jpg';
-import hospLocationSuite from '../assets/images/hosp_location_suite.jpg';
-import hospGuestToast from '../assets/images/hosp_guest_toast.jpg';
 
 interface PortfolioPageProps {
   onBackToHome: () => void;
@@ -196,97 +188,97 @@ export const PROJECTS: ProjectItem[] = [
 
 export type IndustryFilter = 'All Projects' | 'Hospitality' | 'Automotive' | 'Nonprofit';
 
-export interface HospitalityContentCategory {
-  id: string;
-  title: string;
-  tagline: string;
-  image: string;
-  imageAlt: string;
-  summary: string;
-  contentFormats: string[];
-  row: 'primary' | 'secondary';
-}
-
-// Structured, easily extensible hospitality content gallery data
-export const HOSPITALITY_CONTENT_CATEGORIES: HospitalityContentCategory[] = [
-  {
-    id: 'food-beverage',
-    title: 'Food & Beverage',
-    tagline: 'Behind-the-scenes kitchen magic',
-    image: workGreenhouseFood,
-    imageAlt: 'Plated gourmet main dish with herbs and red wine in a dimly lit hotel restaurant',
-    summary:
-      'Appetite-driven reels and culinary photography crafted to turn casual scrollers into booked tables.',
-    contentFormats: [
-      'Behind-the-scenes kitchen videos',
-      'Food preparation and presentation',
-      'Restaurant dishes and menu highlights'
-    ],
-    row: 'primary'
+const HOSPITALITY_TIKTOK_VIDEOS = {
+  roomWalkthrough: {
+    categoryTag: 'HOTEL ROOM TOUR · TIKTOK REEL',
+    title: 'Room Walkthrough',
+    caption:
+      'The same room, two different moods. Enjoy the soft, warm glow of the evening or let the natural daylight brighten up your space.',
+    embedUrl:
+      'https://www.tiktok.com/player/v1/7715762692744596756?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1',
+    iframeTitle:
+      'The same room, two different moods. Enjoy the soft, warm glow of the evening or let the natural daylight brighten up your space. At Coral, you can enjoy both. 📍 Shelly Beach Road, Likoni, Mombasa 📞 0702 222 133'
   },
-  {
-    id: 'event-promotion',
-    title: 'Event Promotion',
-    tagline: 'Unforgettable moments',
-    image: hospEventFloral,
-    imageAlt: 'Hotel banquet dining table set with floral centerpiece and crystal glassware',
-    summary:
-      'High-energy visual coverage and pre-event teasers designed to sell out venues, conferences, and private celebrations.',
-    contentFormats: [
-      'Hotel events',
-      'Conferences and corporate functions',
-      'Celebrations and entertainment',
-      'Event setup and highlights'
-    ],
-    row: 'primary'
+  poolsideDining: {
+    categoryTag: 'DINING EXPERIENCE · TIKTOK REEL',
+    title: 'Poolside Evening Dining',
+    caption:
+      'There is something special about dining under warm lights, with the poolside setting adding to the experience.',
+    embedUrl:
+      'https://www.tiktok.com/player/v1/7713944682761391380?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1',
+    iframeTitle:
+      'There is something special about dining under warm lights, with the poolside setting adding to the experience. Make your evenings at coral hotel a little more memorable. 📞0702222133'
   },
-  {
-    id: 'staff-entertainment',
-    title: 'Staff Entertainment',
-    tagline: 'A great place to work',
-    image: hospStaffTeam2,
-    imageAlt: 'Smiling hospitality team members standing together behind a service counter',
-    summary:
-      'Warm, human-first storytelling that celebrates the hospitality team behind every memorable guest stay.',
-    contentFormats: [
-      'Staff activities',
-      'Team culture',
-      'Employee engagement and entertainment'
-    ],
-    row: 'secondary'
+  familySunday: {
+    categoryTag: 'EVENT PROMOTION · TIKTOK REEL',
+    title: 'Family Sunday Recap',
+    caption:
+      'From the families who joined us to all the moments shared throughout the day, a lively recap of a special Family Sunday celebration.',
+    embedUrl:
+      'https://www.tiktok.com/player/v1/7709095648183749894?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1',
+    iframeTitle:
+      "Coral Family Sunday was one for the books! ✨ From the families who joined us to all the moments shared throughout the day, it was lovely having everyone at Coral. Thank you for being part of it and making our first Family Sunday a special one. ❤️ Here's a recap of how we spent the day! 📍 Coral Hotel, Shelly Beach Road, Likoni, Mombasa."
   },
-  {
-    id: 'location-showcase',
-    title: 'Location Showcase',
-    tagline: 'Experience our spaces',
-    image: hospLocationSuite,
-    imageAlt: 'Boutique hotel bedroom suite with warm timber accents and sunlit garden terrace doors',
-    summary:
-      'Smooth walkthrough videos and architectural frames that let future guests picture themselves on property before they book.',
-    contentFormats: [
-      'Hotel rooms and facilities',
-      'Restaurant interiors',
-      'Outdoor spaces and amenities',
-      'General property tours'
-    ],
-    row: 'secondary'
+  locationDirections: {
+    categoryTag: 'LOCATION GUIDE · TIKTOK REEL',
+    title: 'Property Directions & Arrival',
+    caption:
+      'Getting here is easier when you know where to look — a clear route and landmark video guests can save for their next visit.',
+    embedUrl:
+      'https://www.tiktok.com/player/v1/7704998778788400390?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1',
+    iframeTitle:
+      "Been wondering where exactly Coral Hotel is located? 📍 We've got you! We're along Shelly Beach Road, Likoni, Mombasa, just opposite Shelly Beach Hospital. Getting here is easier when you know where to look! Save this video for directions on your next visit. For enquiries and reservations, call 0702 222 133."
   },
-  {
-    id: 'customer-reviews',
-    title: 'Customer Reviews',
-    tagline: 'Real guest experiences',
-    image: hospGuestToast,
-    imageAlt: 'Restaurant guests raising chilled glasses in a toast over a sunlit table',
-    summary:
-      'Authentic guest stories and short-form video testimonials that build immediate social proof and booking confidence.',
-    contentFormats: [
-      'Guest experiences',
-      'Customer testimonials',
-      'Short review videos'
-    ],
-    row: 'secondary'
+  warmHospitality: {
+    categoryTag: 'TEAM & SERVICE CULTURE · TIKTOK REEL',
+    title: 'Warm Hospitality & Service',
+    caption:
+      'A little extra attention, a few laughs, and attentive service that makes every guest feel right at home.',
+    embedUrl:
+      'https://www.tiktok.com/player/v1/7706499085460638996?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1',
+    iframeTitle:
+      'A little extra attention, a few laughs and service that makes you feel right at home. 😉 Make SOY your next dining stop. 📞 0795370000'
+  },
+  specialOccasions: {
+    categoryTag: 'GUEST EXPERIENCES · TIKTOK REEL',
+    title: 'Celebrations & Dining Moments',
+    caption:
+      'Some occasions call for more than just a meal — birthday surprises, date nights, special celebrations, and relaxed evenings with your favourite people.',
+    embedUrl:
+      'https://www.tiktok.com/player/v1/7705361762324942100?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1',
+    iframeTitle:
+      'Some occasions call for more than just a meal. Think birthday surprises, date nights, special celebrations or a relaxed evening with your favourite people. SOY has just the setting for it. ❤️ For enquiries and deliveries, call us on 0795370000.'
+  },
+  guestEventFeedback: {
+    categoryTag: 'EVENT TESTIMONIALS · TIKTOK REEL',
+    title: 'Guest Event Feedback',
+    caption:
+      'A 10/10 experience, in our guests’ own words — capturing genuine post-event reactions that inspire future bookings.',
+    embedUrl:
+      'https://www.tiktok.com/player/v1/7709149244912880917?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1',
+    iframeTitle:
+      'A 10/10 experience, in our guests own words! 🫠 Looking back at the Kasuku event, it’s lovely to see how much our guests enjoyed their time. When your guests leave happy, that says it all! let’s make your next event one your guests will be talking about, too. 📞0741 555 111 or 0702 221 5830'
+  },
+  holidaySeasonGetTogether: {
+    categoryTag: 'SEASONAL CAMPAIGN · TIKTOK REEL',
+    title: 'Festive Dining & Stays',
+    caption:
+      'December comes with more reasons to get together — celebrating restaurant gatherings and relaxing suite stays during the holiday season.',
+    embedUrl:
+      'https://www.tiktok.com/player/v1/7716483131598998790?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1',
+    iframeTitle:
+      'December comes with more reasons to get together. Whether it’s a visit to the restaurant or a stay at Ivory Suites, SOY has something to make the season worth enjoying. Happy Holidays! ✨🫠 SOY: 0795 370 000 Ivory Suites: 0712 455 155'
+  },
+  culinaryPresentation: {
+    categoryTag: 'FOOD & BEVERAGE · TIKTOK REEL',
+    title: 'Presentation Meets Preference',
+    caption:
+      'When presentation meets personal preference — playful, personality-driven culinary content made to spark engagement.',
+    embedUrl:
+      'https://www.tiktok.com/player/v1/7717155453599370516?embed_from=webapp_share&music_info=1&description=1&autoplay=1&muted=1',
+    iframeTitle: 'When presentation meets personal preference😂'
   }
-];
+};
 
 export interface ClientLogoItem {
   id: string;
@@ -342,7 +334,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
     return 'Hospitality';
   });
 
-  const [activeCategoryModal, setActiveCategoryModal] = useState<HospitalityContentCategory | null>(null);
   const [activeModalProject, setActiveModalProject] = useState<ProjectItem | null>(() => {
     if (initialCaseStudyId) {
       return PROJECTS.find((p) => p.id === initialCaseStudyId) || null;
@@ -393,7 +384,6 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setActiveCategoryModal(null);
         closeProjectModal();
       } else if (activeModalProject?.carouselImages && activeModalProject.carouselImages.length > 0) {
         if (e.key === 'ArrowLeft') {
@@ -423,13 +413,22 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
     }
   };
 
-  const primaryHospitalityCategories = HOSPITALITY_CONTENT_CATEGORIES.filter((c) => c.row === 'primary');
-  const secondaryHospitalityCategories = HOSPITALITY_CONTENT_CATEGORIES.filter((c) => c.row === 'secondary');
-
   const filteredProjects =
     activeFilter === 'All Projects'
       ? PROJECTS
       : PROJECTS.filter((project) => project.industry === activeFilter);
+
+  const orderedTikTokVideos = [
+    HOSPITALITY_TIKTOK_VIDEOS.specialOccasions,
+    HOSPITALITY_TIKTOK_VIDEOS.guestEventFeedback,
+    HOSPITALITY_TIKTOK_VIDEOS.holidaySeasonGetTogether,
+    HOSPITALITY_TIKTOK_VIDEOS.culinaryPresentation,
+    HOSPITALITY_TIKTOK_VIDEOS.roomWalkthrough,
+    HOSPITALITY_TIKTOK_VIDEOS.poolsideDining,
+    HOSPITALITY_TIKTOK_VIDEOS.familySunday,
+    HOSPITALITY_TIKTOK_VIDEOS.locationDirections,
+    HOSPITALITY_TIKTOK_VIDEOS.warmHospitality
+  ];
 
   const showHospitalityGallery = activeFilter === 'Hospitality' || activeFilter === 'All Projects';
   const showCrossIndustryProjects =
@@ -527,261 +526,214 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
 
         {/* Main Content Gallery */}
         <section className="py-8 sm:py-10 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            {/* Hospitality Content Gallery (2 Larger Cards + 3 Smaller Cards) */}
-            {showHospitalityGallery && (
-              <div>
-                {/* Row 1: Two Larger Editorial Video-First Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {primaryHospitalityCategories.map((category) => (
-                    <button
-                      key={category.id}
-                      type="button"
-                      onClick={() => setActiveCategoryModal(category)}
-                      className="group relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-[#0B132B] border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7931E]"
-                    >
-                      <img
-                        src={category.image}
-                        alt={category.imageAlt}
-                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
-                        loading="eager"
-                        referrerPolicy="no-referrer"
-                      />
-
-                      {/* Measured Scrim for Guaranteed Contrast */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#060E23]/92 via-[#060E23]/35 to-black/15 group-hover:via-[#060E23]/45 transition-colors duration-300 pointer-events-none" />
-
-                      {/* Centered Play Icon for Video Content */}
-                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <span className="w-16 h-16 sm:w-[70px] sm:h-[70px] rounded-full bg-black/35 backdrop-blur-xs border-2 border-white/95 flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:bg-[#F7931E] group-hover:border-[#F7931E] transition-all duration-300">
-                          <Play className="w-6 h-6 sm:w-7 sm:h-7 text-white fill-white ml-1 group-hover:text-[#071028] group-hover:fill-[#071028] transition-colors" />
-                        </span>
-                      </div>
-
-                      {/* Bottom Category Title, Supporting Line & Arrow */}
-                      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4 pointer-events-none">
-                        <div>
-                          <h2 className="text-lg sm:text-[22px] font-bold text-white tracking-tight leading-snug">
-                            {category.title}
-                          </h2>
-                          <p className="text-xs sm:text-sm text-slate-200 mt-0.5 font-normal">
-                            {category.tagline}
-                          </p>
-                        </div>
-                        <span className="w-9 h-9 rounded-full border border-white/60 flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-[#071028] group-hover:border-white transition-all duration-200">
-                          <ArrowRight className="w-4 h-4" />
-                        </span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-
-                {/* Row 2: Three Balanced Editorial Video-First Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-                  {secondaryHospitalityCategories.map((category) => (
-                    <button
-                      key={category.id}
-                      type="button"
-                      onClick={() => setActiveCategoryModal(category)}
-                      className="group relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-[#0B132B] border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7931E]"
-                    >
-                      <img
-                        src={category.image}
-                        alt={category.imageAlt}
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500 ease-out"
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                      />
-
-                      {/* Measured Scrim */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#060E23]/92 via-[#060E23]/35 to-black/15 group-hover:via-[#060E23]/45 transition-colors duration-300 pointer-events-none" />
-
-                      {/* Centered Play Icon for Video Content */}
-                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                        <span className="w-14 h-14 rounded-full bg-black/35 backdrop-blur-xs border-2 border-white/95 flex items-center justify-center shadow-xl group-hover:scale-110 group-hover:bg-[#F7931E] group-hover:border-[#F7931E] transition-all duration-300">
-                          <Play className="w-5 h-5 text-white fill-white ml-0.5 group-hover:text-[#071028] group-hover:fill-[#071028] transition-colors" />
-                        </span>
-                      </div>
-
-                      {/* Bottom Category Title, Supporting Line & Arrow */}
-                      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3 pointer-events-none">
-                        <div>
-                          <h2 className="text-base sm:text-lg font-bold text-white tracking-tight leading-snug">
-                            {category.title}
-                          </h2>
-                          <p className="text-xs sm:text-[13px] text-slate-200 mt-0.5 font-normal">
-                            {category.tagline}
-                          </p>
-                        </div>
-                        <span className="w-8 h-8 rounded-full border border-white/60 flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-[#071028] group-hover:border-white transition-all duration-200">
-                          <ArrowRight className="w-4 h-4" />
-                        </span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {!showHospitalityGallery && showCrossIndustryProjects && (
+              <div className="mb-6">
+                <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#C25E00] mb-1.5">
+                  {activeFilter.toUpperCase()} PORTFOLIO
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B132B] tracking-tight">
+                  {activeFilter} Campaigns
+                </h2>
               </div>
             )}
 
-            {/* Portfolio Case Study Cards (Shown for Automotive, Nonprofit, and All Projects) */}
-            {showCrossIndustryProjects && (
-              <div className={showHospitalityGallery ? 'pt-6 border-t border-slate-200/80' : ''}>
-                {showHospitalityGallery && (
-                  <div className="mb-6">
-                    <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#C25E00] mb-1.5">
-                      CLIENT WORK ACROSS INDUSTRIES
-                    </p>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B132B] tracking-tight">
-                      Selected Campaigns &amp; Case Studies
-                    </h2>
-                  </div>
-                )}
-
-                {!showHospitalityGallery && (
-                  <div className="mb-6">
-                    <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#C25E00] mb-1.5">
-                      {activeFilter.toUpperCase()} PORTFOLIO
-                    </p>
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B132B] tracking-tight">
-                      {activeFilter} Campaigns
-                    </h2>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-                  {filteredProjects.map((project) => (
-                    <div
-                      key={project.id}
-                      className="bg-white rounded-xl border border-slate-200/90 shadow-2xs hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col group"
-                    >
-                      {/* Thumbnail with Video Play Overlay / Carousel Overlay */}
-                      <div
-                        onClick={() => openProjectModal(project)}
-                        className="relative aspect-video w-full overflow-hidden bg-slate-100 cursor-pointer select-none"
-                      >
-                        {project.carouselImages ? (
-                          <div className="w-full h-full overflow-hidden relative bg-[#EAE3D2]">
-                            <div
-                              className="flex w-full h-full transition-transform duration-700 ease-out will-change-transform"
-                              style={{ transform: `translateX(-${cardSlideIndex * 100}%)` }}
-                            >
-                              {project.carouselImages.map((imgSrc, idx) => (
-                                <div key={idx} className="w-full h-full shrink-0 flex items-center justify-center bg-[#EAE3D2]">
-                                  <img
-                                    src={imgSrc}
-                                    alt={`${project.title} slide ${idx + 1}`}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                                    loading="lazy"
-                                  />
-                                </div>
-                              ))}
-                            </div>
-
-                            {/* Slide Indicators */}
-                            <div className="absolute bottom-2.5 left-2.5 z-20 flex items-center gap-1.5">
-                              {project.carouselImages.map((_, idx) => (
-                                <button
-                                  key={idx}
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    setCardSlideIndex(idx);
-                                  }}
-                                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                                    cardSlideIndex === idx ? 'w-4 bg-white shadow-xs' : 'w-1.5 bg-white/60 hover:bg-white'
-                                  }`}
-                                  aria-label={`Slide ${idx + 1}`}
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        ) : (
-                          <img
-                            src={project.image}
-                            alt={project.title}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                            loading="lazy"
-                            referrerPolicy="no-referrer"
-                          />
-                        )}
-
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors pointer-events-none" />
-
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/60 backdrop-blur-xs border-2 border-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#F7931E] group-hover:border-[#F7931E] transition-all duration-300">
-                            {project.carouselImages ? (
-                              <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:text-[#071028]" />
-                            ) : (
-                              <Play className="w-5 h-5 sm:w-6 sm:h-6 text-white ml-0.5 fill-white group-hover:text-[#071028] group-hover:fill-[#071028]" />
-                            )}
-                          </div>
-                        </div>
-
-                        {project.carouselImages && (
-                          <div className="absolute left-2.5 top-2.5 px-2.5 py-0.5 rounded-md bg-[#0B132B]/90 backdrop-blur-xs text-white text-[11px] font-bold border border-white/20 flex items-center gap-1.5 shadow-sm">
-                            <Layers className="w-3 h-3 text-[#F7931E]" />
-                            <span>Carousel</span>
-                          </div>
-                        )}
-
-                        <div className="absolute right-2.5 bottom-2.5 px-2 py-0.5 rounded-md bg-black/80 backdrop-blur-xs text-white text-[11px] sm:text-xs font-semibold tracking-wider tabular-nums shadow-xs pointer-events-none">
-                          {project.duration}
-                        </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {showHospitalityGallery &&
+                orderedTikTokVideos.map((video) => (
+                  <div
+                    key={video.embedUrl}
+                    className="bg-[#FAF9F6] rounded-2xl border border-slate-200/90 p-6 sm:p-8 flex flex-col items-center text-center"
+                  >
+                    <div className="max-w-md space-y-3 mb-6">
+                      <div className="inline-flex items-center justify-center gap-3">
+                        <span className="h-px w-6 bg-[#F7931E]" aria-hidden="true" />
+                        <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#C25E00]">
+                          {video.categoryTag}
+                        </p>
+                        <span className="h-px w-6 bg-[#F7931E]" aria-hidden="true" />
                       </div>
 
-                      {/* Card Content */}
-                      <div className="p-5 sm:p-6 flex-1 flex flex-col">
-                        <div className="flex items-center gap-2 mb-2.5 text-xs font-semibold">
-                          <span className="text-[#C25E00] uppercase tracking-wider">{project.industry}</span>
-                          <span className="text-slate-300">·</span>
-                          <span className="text-slate-600">{project.contentType}</span>
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B132B] tracking-tight leading-tight text-balance">
+                        {video.title}
+                      </h2>
+
+                      <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        &ldquo;{video.caption}&rdquo;
+                      </p>
+                    </div>
+
+                    <div className="flex-1 w-full flex items-center justify-center">
+                      <div className="w-[325px] max-w-full overflow-hidden rounded-xl bg-black">
+                        <iframe
+                          height={578}
+                          width={325}
+                          src={video.embedUrl}
+                          frameBorder={0}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+                          title={video.iframeTitle}
+                          allowFullScreen
+                          loading="lazy"
+                          className="block w-full max-w-[325px] h-[578px] border-0"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+
+              {showCrossIndustryProjects &&
+                filteredProjects.map((project) => {
+                  const inlineVimeoUrl = project.vimeoEmbedUrl
+                    ? project.vimeoEmbedUrl.replace('autoplay=1', 'autoplay=0')
+                    : undefined;
+                  const isVerticalVideo = project.vimeoPadding?.startsWith('177');
+
+                  return (
+                    <div
+                      key={project.id}
+                      className="bg-[#FAF9F6] rounded-2xl border border-slate-200/90 p-6 sm:p-8 flex flex-col items-center text-center"
+                    >
+                      <div className="max-w-md space-y-3 mb-6">
+                        <div className="inline-flex items-center justify-center gap-3">
+                          <span className="h-px w-6 bg-[#F7931E]" aria-hidden="true" />
+                          <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#C25E00]">
+                            {project.industry} · {project.contentType}
+                          </p>
+                          <span className="h-px w-6 bg-[#F7931E]" aria-hidden="true" />
                         </div>
 
                         <h3
                           onClick={() => openProjectModal(project)}
-                          className="text-base sm:text-lg font-bold text-[#0B132B] group-hover:text-[#C25E00] transition-colors leading-snug mb-2 cursor-pointer line-clamp-2"
+                          className="text-2xl sm:text-3xl font-extrabold text-[#0B132B] hover:text-[#C25E00] transition-colors tracking-tight leading-tight text-balance cursor-pointer"
                         >
                           {project.title}
                         </h3>
 
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal flex-1">
-                          {project.description}
+                        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                          &ldquo;{project.description}&rdquo;
                         </p>
+                      </div>
 
-                        {project.socialStats && (
-                          <div className="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-700 bg-slate-50/80 -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 px-4 sm:px-5 py-3">
-                            <div className="flex items-center gap-1.5 font-bold text-slate-800 tabular-nums" title="Likes">
-                              <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
-                              <span>{project.socialStats.likes}</span>
+                      <div className="flex-1 w-full flex flex-col items-center justify-center">
+                        {inlineVimeoUrl ? (
+                          <div
+                            className={`max-w-full overflow-hidden rounded-xl bg-black ${
+                              isVerticalVideo ? 'w-[325px]' : 'w-full max-w-[540px] aspect-video'
+                            }`}
+                          >
+                            <iframe
+                              src={inlineVimeoUrl}
+                              frameBorder={0}
+                              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                              referrerPolicy="strict-origin-when-cross-origin"
+                              title={project.vimeoTitle || project.title}
+                              allowFullScreen
+                              loading="lazy"
+                              className={
+                                isVerticalVideo
+                                  ? 'block w-full max-w-[325px] h-[578px] border-0'
+                                  : 'block w-full h-full border-0'
+                              }
+                            />
+                          </div>
+                        ) : project.carouselImages ? (
+                          <div className="w-[325px] sm:w-[360px] max-w-full space-y-3">
+                            <div
+                              onClick={() => openProjectModal(project)}
+                              className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#EAE3D2] cursor-pointer select-none group"
+                            >
+                              <div
+                                className="flex w-full h-full transition-transform duration-700 ease-out will-change-transform"
+                                style={{ transform: `translateX(-${cardSlideIndex * 100}%)` }}
+                              >
+                                {project.carouselImages.map((imgSrc, idx) => (
+                                  <div
+                                    key={idx}
+                                    className="w-full h-full shrink-0 flex items-center justify-center bg-[#EAE3D2]"
+                                  >
+                                    <img
+                                      src={imgSrc}
+                                      alt={`${project.title} slide ${idx + 1}`}
+                                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                                      loading="lazy"
+                                    />
+                                  </div>
+                                ))}
+                              </div>
+
+                              <div className="absolute left-2.5 top-2.5 px-2.5 py-0.5 rounded-md bg-[#0B132B]/90 backdrop-blur-xs text-white text-[11px] font-bold border border-white/20 flex items-center gap-1.5 shadow-sm">
+                                <Layers className="w-3 h-3 text-[#F7931E]" />
+                                <span>Carousel</span>
+                              </div>
+
+                              <div className="absolute bottom-2.5 inset-x-0 z-20 flex items-center justify-center gap-1.5">
+                                {project.carouselImages.map((_, idx) => (
+                                  <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setCardSlideIndex(idx);
+                                    }}
+                                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                                      cardSlideIndex === idx
+                                        ? 'w-5 bg-white shadow-xs'
+                                        : 'w-1.5 bg-white/60 hover:bg-white'
+                                    }`}
+                                    aria-label={`Slide ${idx + 1}`}
+                                  />
+                                ))}
+                              </div>
                             </div>
-                            <div className="flex items-center gap-1.5 font-bold text-slate-800 tabular-nums" title="Comments">
-                              <MessageCircle className="w-3.5 h-3.5 fill-sky-100 text-sky-600" />
-                              <span>{project.socialStats.comments}</span>
-                            </div>
-                            <div className="flex items-center gap-1.5 font-bold text-slate-800 tabular-nums" title="Shares">
-                              <Share2 className="w-3.5 h-3.5 text-emerald-600" />
-                              <span>{project.socialStats.shares}</span>
-                            </div>
-                            <div className="flex items-center gap-1.5 font-bold text-slate-800 tabular-nums" title="Bookmarks">
-                              <Bookmark className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                              <span>{project.socialStats.bookmarks}</span>
-                            </div>
+
+                            {project.socialStats && (
+                              <div className="flex items-center justify-between text-xs text-slate-700 bg-white rounded-xl border border-slate-200/80 px-4 py-2.5">
+                                <div className="flex items-center gap-1.5 font-bold text-slate-800 tabular-nums" title="Likes">
+                                  <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500" />
+                                  <span>{project.socialStats.likes}</span>
+                                </div>
+                                <div className="flex items-center gap-1.5 font-bold text-slate-800 tabular-nums" title="Comments">
+                                  <MessageCircle className="w-3.5 h-3.5 fill-sky-100 text-sky-600" />
+                                  <span>{project.socialStats.comments}</span>
+                                </div>
+                                <div className="flex items-center gap-1.5 font-bold text-slate-800 tabular-nums" title="Shares">
+                                  <Share2 className="w-3.5 h-3.5 text-emerald-600" />
+                                  <span>{project.socialStats.shares}</span>
+                                </div>
+                                <div className="flex items-center gap-1.5 font-bold text-slate-800 tabular-nums" title="Bookmarks">
+                                  <Bookmark className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                                  <span>{project.socialStats.bookmarks}</span>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        ) : (
+                          <div
+                            onClick={() => openProjectModal(project)}
+                            className="w-full max-w-[540px] aspect-video overflow-hidden rounded-xl bg-slate-100 cursor-pointer"
+                          >
+                            <img
+                              src={project.image}
+                              alt={project.title}
+                              className="w-full h-full object-cover"
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                            />
                           </div>
                         )}
                       </div>
                     </div>
-                  ))}
-                </div>
-              </div>
-            )}
+                  );
+                })}
+            </div>
           </div>
         </section>
 
         {/* Client Logo Portfolio Section */}
-        <section className="py-12 sm:py-16 bg-[#FAF9F6] border-t border-slate-200/80">
+        <section className="py-10 sm:py-12 bg-[#FAF9F6] border-t border-slate-200/80">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-              <div className="inline-flex items-center justify-center gap-3 mb-2.5">
+            <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+              <div className="inline-flex items-center justify-center gap-3 mb-2">
                 <span className="h-px w-8 bg-[#F7931E]/80" aria-hidden="true" />
                 <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#C25E00]">
                   CLIENT PORTFOLIO
@@ -793,127 +745,30 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-7 max-w-5xl mx-auto">
+            <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
               {CLIENT_LOGOS.map((client) => (
                 <div
                   key={client.id}
-                  className="bg-white rounded-xl border border-slate-200/90 p-6 sm:p-8 flex flex-col items-center justify-center shadow-2xs hover:shadow-md hover:border-[#F7931E]/50 transition-all duration-300 group"
+                  className={`overflow-hidden flex items-center justify-center transition-transform duration-300 hover:scale-105 ${
+                    client.isCircular
+                      ? 'w-36 h-36 sm:w-40 sm:h-40 rounded-full shadow-xs'
+                      : 'w-40 h-40 sm:w-44 sm:h-44 rounded-xl bg-white border border-slate-200/80 shadow-2xs'
+                  }`}
                 >
-                  <div className="w-full h-32 sm:h-36 flex items-center justify-center">
-                    <div
-                      className={`flex items-center justify-center overflow-hidden ${
-                        client.isCircular
-                          ? 'w-32 h-32 sm:w-36 sm:h-36 rounded-full'
-                          : 'w-full h-full'
-                      }`}
-                    >
-                      <img
-                        src={client.logoSrc}
-                        alt={client.alt}
-                        className={`max-w-full max-h-full transition-transform duration-300 group-hover:scale-105 ${
-                          client.isCircular
-                            ? 'w-full h-full object-cover scale-[1.03]'
-                            : 'object-contain'
-                        }`}
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                  <p className="mt-4 text-xs sm:text-sm font-semibold text-slate-600 text-center tracking-tight">
-                    {client.name}
-                  </p>
+                  <img
+                    src={client.logoSrc}
+                    alt={client.alt}
+                    className={`w-full h-full ${
+                      client.isCircular ? 'object-cover scale-[1.03]' : 'object-cover'
+                    }`}
+                    loading="lazy"
+                  />
                 </div>
               ))}
             </div>
           </div>
         </section>
       </main>
-
-      {/* Interactive Hospitality Content Category Modal */}
-      {activeCategoryModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm animate-in fade-in duration-200"
-          onClick={() => setActiveCategoryModal(null)}
-        >
-          <div
-            className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-[#071028] text-white">
-              <div className="flex items-center gap-2.5 text-xs font-bold tracking-wider uppercase text-[#F7931E]">
-                <span>Hospitality Content</span>
-                <span className="text-slate-500">·</span>
-                <span className="text-slate-200">{activeCategoryModal.title}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveCategoryModal(null)}
-                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                aria-label="Close category showcase"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Modal Body */}
-            <div className="overflow-y-auto flex-1 p-5 sm:p-7 space-y-6">
-              <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#0B132B] border border-slate-200">
-                <img
-                  src={activeCategoryModal.image}
-                  alt={activeCategoryModal.imageAlt}
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#F7931E]">
-                    Short-Form Video &amp; Photography
-                  </span>
-                  <span className="text-xs text-slate-200">{activeCategoryModal.tagline}</span>
-                </div>
-              </div>
-
-              <div>
-                <h2 className="text-2xl font-extrabold text-[#0B132B] tracking-tight mb-2">
-                  {activeCategoryModal.title}
-                </h2>
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  {activeCategoryModal.summary}
-                </p>
-              </div>
-
-              <div className="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200/80">
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0B132B] mb-3">
-                  What We Produce In This Category
-                </p>
-                <ul className="space-y-2.5">
-                  {activeCategoryModal.contentFormats.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-[#F7931E] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveCategoryModal(null);
-                    onNavigate('contact');
-                  }}
-                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#F7931E] hover:bg-[#E07F0F] text-[#071028] text-sm font-bold transition-colors cursor-pointer"
-                >
-                  <span>Get in Touch</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Interactive Project Video & Details Modal (for Automotive & Nonprofit case studies) */}
       {activeModalProject && (
