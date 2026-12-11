@@ -538,33 +538,33 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
               </div>
             )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {showHospitalityGallery &&
                 orderedTikTokVideos.map((video) => (
                   <div
                     key={video.embedUrl}
-                    className="bg-[#FAF9F6] rounded-2xl border border-slate-200/90 p-6 sm:p-8 flex flex-col items-center text-center"
+                    className="bg-[#FAF9F6] rounded-2xl border border-slate-200/90 p-5 sm:p-6 flex flex-col items-center text-center"
                   >
-                    <div className="max-w-md space-y-3 mb-6">
-                      <div className="inline-flex items-center justify-center gap-3">
-                        <span className="h-px w-6 bg-[#F7931E]" aria-hidden="true" />
-                        <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#C25E00]">
+                    <div className="max-w-md space-y-2.5 mb-5">
+                      <div className="inline-flex items-center justify-center gap-2.5">
+                        <span className="h-px w-5 bg-[#F7931E]" aria-hidden="true" />
+                        <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#C25E00]">
                           {video.categoryTag}
                         </p>
-                        <span className="h-px w-6 bg-[#F7931E]" aria-hidden="true" />
+                        <span className="h-px w-5 bg-[#F7931E]" aria-hidden="true" />
                       </div>
 
-                      <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B132B] tracking-tight leading-tight text-balance">
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B132B] tracking-tight leading-tight text-balance">
                         {video.title}
                       </h2>
 
-                      <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                      <p className="text-slate-600 text-sm leading-relaxed">
                         &ldquo;{video.caption}&rdquo;
                       </p>
                     </div>
 
                     <div className="flex-1 w-full flex items-center justify-center">
-                      <div className="w-[325px] max-w-full overflow-hidden rounded-xl bg-black">
+                      <div className="w-full max-w-[325px] aspect-[325/578] overflow-hidden rounded-xl bg-black">
                         <iframe
                           height={578}
                           width={325}
@@ -574,7 +574,7 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                           title={video.iframeTitle}
                           allowFullScreen
                           loading="lazy"
-                          className="block w-full max-w-[325px] h-[578px] border-0"
+                          className="block w-full h-full border-0"
                         />
                       </div>
                     </div>
@@ -591,25 +591,25 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                   return (
                     <div
                       key={project.id}
-                      className="bg-[#FAF9F6] rounded-2xl border border-slate-200/90 p-6 sm:p-8 flex flex-col items-center text-center"
+                      className="bg-[#FAF9F6] rounded-2xl border border-slate-200/90 p-5 sm:p-6 flex flex-col items-center text-center"
                     >
-                      <div className="max-w-md space-y-3 mb-6">
-                        <div className="inline-flex items-center justify-center gap-3">
-                          <span className="h-px w-6 bg-[#F7931E]" aria-hidden="true" />
-                          <p className="text-xs font-bold tracking-[0.18em] uppercase text-[#C25E00]">
+                      <div className="max-w-md space-y-2.5 mb-5">
+                        <div className="inline-flex items-center justify-center gap-2.5">
+                          <span className="h-px w-5 bg-[#F7931E]" aria-hidden="true" />
+                          <p className="text-[11px] font-bold tracking-[0.16em] uppercase text-[#C25E00]">
                             {project.industry} · {project.contentType}
                           </p>
-                          <span className="h-px w-6 bg-[#F7931E]" aria-hidden="true" />
+                          <span className="h-px w-5 bg-[#F7931E]" aria-hidden="true" />
                         </div>
 
                         <h3
                           onClick={() => openProjectModal(project)}
-                          className="text-2xl sm:text-3xl font-extrabold text-[#0B132B] hover:text-[#C25E00] transition-colors tracking-tight leading-tight text-balance cursor-pointer"
+                          className="text-xl sm:text-2xl font-extrabold text-[#0B132B] hover:text-[#C25E00] transition-colors tracking-tight leading-tight text-balance cursor-pointer"
                         >
                           {project.title}
                         </h3>
 
-                        <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p className="text-slate-600 text-sm leading-relaxed">
                           &ldquo;{project.description}&rdquo;
                         </p>
                       </div>
@@ -617,8 +617,10 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                       <div className="flex-1 w-full flex flex-col items-center justify-center">
                         {inlineVimeoUrl ? (
                           <div
-                            className={`max-w-full overflow-hidden rounded-xl bg-black ${
-                              isVerticalVideo ? 'w-[325px]' : 'w-full max-w-[540px] aspect-video'
+                            className={`w-full overflow-hidden rounded-xl bg-black ${
+                              isVerticalVideo
+                                ? 'max-w-[325px] aspect-[325/578]'
+                                : 'max-w-[540px] aspect-video'
                             }`}
                           >
                             <iframe
@@ -629,15 +631,11 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                               title={project.vimeoTitle || project.title}
                               allowFullScreen
                               loading="lazy"
-                              className={
-                                isVerticalVideo
-                                  ? 'block w-full max-w-[325px] h-[578px] border-0'
-                                  : 'block w-full h-full border-0'
-                              }
+                              className="block w-full h-full border-0"
                             />
                           </div>
                         ) : project.carouselImages ? (
-                          <div className="w-[325px] sm:w-[360px] max-w-full space-y-3">
+                          <div className="w-full max-w-[325px] space-y-3">
                             <div
                               onClick={() => openProjectModal(project)}
                               className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#EAE3D2] cursor-pointer select-none group"
