@@ -324,14 +324,14 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
   initialCaseStudyId,
   onCaseStudyChange
 }) => {
-  // Resolve initial filter from optional deep-linked case study, otherwise default to Hospitality
+  // Resolve initial filter from optional deep-linked case study, otherwise default to All Projects
   const [activeFilter, setActiveFilter] = useState<IndustryFilter>(() => {
     if (initialCaseStudyId) {
       const matched = PROJECTS.find((p) => p.id === initialCaseStudyId);
       if (matched?.industry === 'Automotive') return 'Automotive';
       if (matched?.industry === 'Nonprofit') return 'Nonprofit';
     }
-    return 'Hospitality';
+    return 'All Projects';
   });
 
   const [activeModalProject, setActiveModalProject] = useState<ProjectItem | null>(() => {
